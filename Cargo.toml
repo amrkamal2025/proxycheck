@@ -1,0 +1,30 @@
+[package]
+name = "proxycheck"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Fast concurrent proxy checker for HTTP and SOCKS5 proxy lists"
+license = "MIT"
+authors = ["Kimo"]
+readme = "README.md"
+keywords = ["proxy", "socks5", "scraping", "cli", "checker"]
+categories = ["command-line-utilities", "network-programming"]
+
+[lib]
+name = "proxycheck"
+path = "src/lib.rs"
+
+[[bin]]
+name = "proxycheck"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "macros", "sync"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
